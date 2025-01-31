@@ -82,3 +82,82 @@ for i in range(len(xx)):
       xx[i] += 1
 ```
 In the loop I made it so that there was only values 10 and under can be put in and the % 2 ==0 means if the remainder when divided by 2 is zero, meaning an even number 
+
+
+## conditionals
+conditionals are very important to solve a large variety of problems. They are typically used inside loops and functions and are very common to see
+
+```python
+x = "00000000000000000000000000000000000000000000000000"
+y = "00000000000000000000000000000000000000000000O00000"
+if x == y :
+  print('equal')
+else:
+  print('not equal')
+
+for i in range(len(x)):
+  if x[i] == y[i] :
+    print('equal')
+  else:
+    print('not equal')
+```
+the above code was my view of how to solve the problem, seeing if x and y are equal. By using an initial conditional to see if they are equal and then conditionals in a loop to print out values where they are equal and not equal
+
+## Functions
+Functions make it possible to write code that we can be reused and called back very easily
+
+```python
+def feet2miles(feet):
+  return feet / 5280
+```
+You can call this function back any time by typing feet2miles() and in the parenthesis type what you want to convert
+
+## Plotting and Problem Solving
+
+We had this problem..
+'Suppose you are standing on a cliff 50 meters high. You throw a ball almost straight up with a velocity of 15 m/s. It misses the edge of the cliff on the way down so it will continue all the way to the ground below.
+
+Neglecting air resistance, solve for the height, velocity, and acceleration of the ball as a function of time. '
+
+by using various kinematic equations We can solve for these values and here is my code for all of that..
+
+```python
+# what we have
+g = 9.81  
+v0 = 15   
+y0 = 50   
+
+# time to hit the ground (solving y(t) = 0)
+t_fall = (-v0 + np.sqrt(v0**2 + 2 * g * y0)) / g
+
+# time array from 0 to time of flight
+t = np.linspace(0, t_fall)
+
+# position, velocity, and acceleration as functions of time
+y_t = y0 + v0 * t - 0.5 * g * t**2
+v_t = v0 - g * t
+a_t = -g * np.ones_like(t)
+
+fig, axs = plt.subplots(3, 1, figsize=(8, 10))
+
+# position 
+axs[0].plot(t, y_t)
+axs[0].set_title("Position vs. Time")
+axs[0].set_xlabel("Time (s)")
+axs[0].set_ylabel("Position (m)")
+
+ #velocity 
+axs[1].plot(t, v_t, 'orange')
+axs[1].set_title("Velocity vs. Time")
+axs[1].set_xlabel("Time (s)")
+axs[1].set_ylabel("Velocity (m/s)")
+
+# acceleration
+axs[2].plot(t, a_t, 'green')
+axs[2].set_title("Acceleration vs. Time")
+axs[2].set_xlabel("Time (s)")
+axs[2].set_ylabel("Acceleration (m/s²)")
+
+plt.tight_layout() # this makes it look good and not overlap.. Very important
+```
+This should spit out three graphs with position velocity and acceleration respectively
