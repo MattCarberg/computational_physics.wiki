@@ -1,0 +1,83 @@
+# Lab 3 , Euler Radioactive Decay
+
+## Euler Method
+
+The Euler Method includes using an initial value and then the rate of change or derivative to solve how anything is supposed to act in a certain amount of time, when looking at generic nuclei decay, the rate of change is the original number divided by then half life multiplied by the time step amount.
+
+## Analytic Method
+
+By solving the differential equation for the number of nuclei there is a certain equation I will put down below later and that is how that equation was gathered. 
+
+## Intialization
+
+The first function we thought to use was an initialization function, This function creates are arrays and takes account time steps for the creation of those being..
+
+```python
+def initialize(N0,tau,tmax,dt): 
+  steps = int(tmax / dt)
+  t = np.linspace(0,100,steps) * 0 
+  n_nuclei = np.linspace(0,100,steps) * 0
+  n_nuclei[0] = N0 # to make the first value the initial value
+  return t , n_nuclei
+```
+
+## Calculation
+
+Now we want to calculate what is actually going into these arrays we created in the initialization function.
+```python
+def calc(t,n_nuclei,tau,dt):
+  for i in range(1,len(t)):
+    n_nuclei[i] = n_nuclei[i-1] - (n_nuclei[i-1] / tau) * dt
+    t[i] = t[i-1] + dt
+  return t , n_nuclei
+```
+
+## Plotting
+
+Now it's time for plotting!!! I had plotted the Euler method with time steps at .05 and the analytical method with the equation being the initial value multiplied by e raised to the - time over half life
+
+```python
+tarray = calc(t,n_nuclei,tau,dt)[0]
+nucleiarray = calc(t,n_nuclei,tau,dt)[1]
+plt.scatter(tarray,nucleiarray,s = 5,color = 'black', marker = 's')
+
+# plot the analytic solution using a solid black line
+x = np.linspace(0,5,int(tmax / dt))
+y = N0 * np.e**(-tarray / tau)
+plt.plot(x,y, color = 'red')
+plt.title('analytic vs computational solution')
+```
+![image](https://github.com/user-attachments/assets/6fc8bdf8-5610-4e61-8b94-66958922286b)
+
+##plotting with different time steps
+
+We wanted to change the time steps but with the same initial values and compare how the graph would look all plotted against each other. the code required was...
+```python
+plt.figure(figsize = (12,6))
+
+plt.plot(tarray,nucleiarray,color = 'black', label = '.05  time skip')
+plt.plot(tarray,nucleiarray,color = 'black', marker = 'o',markersize = 3) #label = '.05  time skip')
+
+plt.plot(t5,n_nuclei5, color = 'red', label = '.5  time step')
+plt.plot(t5,n_nuclei5,marker = 'o', color = 'red',markersize = 3)#, label = '.5  time step')
+
+
+plt.plot(t2,n_nuclei2,color = 'orange', label = '.2  time step')
+plt.plot(t2,n_nuclei2,marker = 'o',color = 'orange',markersize = 3)#label = '.2  time step')
+
+# code to plot the analytic solution
+
+x = np.linspace(0,5,100)
+y = N0 * np.exp(-x / tau)
+plt.plot(x,y, color = 'cyan', label = 'analytic solution')
+plt.plot(x,y,marker = 'o', color = 'cyan',markersize = 2)#, label = 'analytic solution')
+plt.legend()
+plt.xlabel('Time')
+plt.ylabel('Number of Nuclei')
+plt.title('Half life of Nuclei')
+```
+![image](https://github.com/user-attachments/assets/a7759df8-a1a7-4719-92a9-5e3b9819eee0)
+
+
+
+
