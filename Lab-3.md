@@ -79,5 +79,58 @@ plt.title('Half life of Nuclei')
 ![image](https://github.com/user-attachments/assets/a7759df8-a1a7-4719-92a9-5e3b9819eee0)
 
 
+# In Class Bicycle Euler Method
+
+In lecture we decided to compare a bicyclist's velocity before and after acknowledging air resistance. To do this we were negligible to air resistance in the first part and then added air resistance with the equation the force of drag = B2*v^2 where B2 is made of values with air density and other relevant qualities.
+
+##without resistance
+
+I created a series a code to find the acceleration , initialize, and calculations... here they are
+```python
+def acc(P,m,v):
+  a = P / (m * v)
+  return a
+
+
+
+def init(v0,tmax,dt):
+  steps = int(tmax / dt)
+  v = np.zeros(steps)
+  t = np.zeros(steps)
+  v[0] = v0
+  return v,t
+
+
+def calc(t,v,dt,P,m):
+  for i in range(1,len(v)): # starting at one is important because otherwise the v array does not start at the initial values
+    v[i] = v[i-1] +  acc(P,m,v[i-1]) * dt
+    t[i] = t[i-1] + dt
+  return v,t
+```
+
+these are all the functions used in the next part which is the plotting part which is below
+
+```python
+P = 400
+m = 70
+v0 = 4
+dt =.1
+tmax = 200
+
+# call initialize and save output as t,v
+v,t = init(v0,tmax,dt)
+# call calculate, and save output as tnoair,vnoair
+vnoair , tnoair = calc(t,v,dt,P,m)
+
+# plot velocity vs time with a line
+# be sure to label the x and y axes
+# include a legend and figure title
+plt.plot(tnoair,vnoair)
+plt.ylabel('velocity')
+plt.xlabel('time')
+print(vnoair)
+print(tnoair)
+```
+![image](https://github.com/user-attachments/assets/988b94f3-c733-43bb-9f60-400b3592233f)
 
 
