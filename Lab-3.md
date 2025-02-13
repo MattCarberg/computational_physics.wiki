@@ -133,4 +133,30 @@ print(tnoair)
 ```
 ![image](https://github.com/user-attachments/assets/988b94f3-c733-43bb-9f60-400b3592233f)
 
+## Now With Air Resistance
+
+now taking account of the air resistance...
+```python
+def accel_resist(P,m,v,B2):
+  a = P/(m*v) - ((B2*v**2)/ m)
+  return a
+```
+we can find what the velocity of the bicyclist with air resistance using the same steps we used prior just using a different acceleration
+```python
+# open a figure, and make your figure size (10,8)
+plt.figure(figsize = (10,8))
+# plot velocity with no air resistance vs time with a solid line
+plt.plot(tair,vair, color = 'blue',ls = '--' ,label = 'With air resistance')
+# plot velocity with air resistance vs time with a dashed line
+plt.plot(tnoair,vnoair, color = 'black', label = 'without air resistance')
+# be sure to label the x and y axes
+plt.ylabel('velocity (m/s)')
+plt.xlabel('time (s)')
+# include a legend and figure title
+plt.legend()
+plt.title('bicyclist with and without air resistance')
+```
+![image](https://github.com/user-attachments/assets/551a3a09-c822-461d-b499-3c6ee7587c32)
+
+
 
